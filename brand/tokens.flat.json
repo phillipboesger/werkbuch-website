@@ -1,0 +1,633 @@
+{
+  "generated": "Generated from design/tokens/tokens.json by design/tools/build-tokens.mjs. Do not edit.",
+  "primitives": {
+    "ocean-25": "#EEF8FF",
+    "ocean-50": "#F2F8FC",
+    "ocean-100": "#E2EFFA",
+    "ocean-150": "#DCEBF5",
+    "ocean-200": "#C4DCEF",
+    "ocean-300": "#8FB9E0",
+    "ocean-400": "#6F8EAB",
+    "ocean-450": "#4C6B88",
+    "ocean-500": "#2E6CA3",
+    "ocean-600": "#1D5183",
+    "ocean-700": "#174470",
+    "ocean-800": "#12385F",
+    "ocean-900": "#0F3358",
+    "ocean-950": "#0B2A4C",
+    "cyan-50": "#E2F6FF",
+    "cyan-100": "#BDEEFF",
+    "cyan-200": "#A8ECFF",
+    "cyan-300": "#7FDCFF",
+    "cyan-400": "#62D6FF",
+    "cyan-500": "#2BB3EE",
+    "cyan-700": "#0A6EA6",
+    "cyan-800": "#075A8A",
+    "cyan-900": "#074D78",
+    "blue-400": "#6AA9FF",
+    "amber-50": "#FFF3DC",
+    "amber-300": "#FFC266",
+    "amber-800": "#8A5A00",
+    "green-50": "#E6F7ED",
+    "green-300": "#5EE29A",
+    "green-700": "#0F7A42",
+    "yellow-50": "#FFF4DD",
+    "yellow-300": "#FFC24B",
+    "yellow-800": "#8A5300",
+    "red-50": "#FDEAEE",
+    "red-300": "#FFADBC",
+    "red-700": "#B3213C",
+    "white": "#FFFFFF",
+    "logo-cyan": "#01BFFB"
+  },
+  "night": {
+    "bg": "#12385F",
+    "bg-section": "#174470",
+    "surface": "#1D5183",
+    "surface-raised": "#2E6CA3",
+    "surface-glass": "rgba(16, 54, 92, 0.6)",
+    "text": "#FFFFFF",
+    "text-body": "#EEF8FF",
+    "text-muted": "#C4DCEF",
+    "text-disabled": "#8FB9E0",
+    "accent": "#62D6FF",
+    "accent-hover": "#A8ECFF",
+    "accent-pressed": "#2BB3EE",
+    "on-accent": "#0F3358",
+    "accent-tint": "rgba(98, 214, 255, 0.14)",
+    "link": "#BDEEFF",
+    "link-hover": "#A8ECFF",
+    "border-subtle": "rgba(190, 242, 255, 0.08)",
+    "border": "rgba(160, 232, 255, 0.13)",
+    "border-strong": "rgba(160, 232, 255, 0.6)",
+    "focus": "#62D6FF",
+    "warm": "#FFC266",
+    "on-warm": "#0F3358",
+    "success": "#5EE29A",
+    "warning": "#FFC24B",
+    "danger": "#FFADBC",
+    "success-tint": "rgba(94, 226, 154, 0.14)",
+    "warning-tint": "rgba(255, 194, 75, 0.14)",
+    "danger-tint": "rgba(255, 173, 188, 0.14)"
+  },
+  "day": {
+    "bg": "#F2F8FC",
+    "bg-section": "#E2EFFA",
+    "surface": "#FFFFFF",
+    "surface-raised": "#FFFFFF",
+    "surface-glass": "rgba(255, 255, 255, 0.82)",
+    "text": "#0B2A4C",
+    "text-body": "#0F3358",
+    "text-muted": "#4C6B88",
+    "text-disabled": "#6F8EAB",
+    "accent": "#0A6EA6",
+    "accent-hover": "#075A8A",
+    "accent-pressed": "#074D78",
+    "on-accent": "#FFFFFF",
+    "accent-tint": "#E2F6FF",
+    "link": "#0A6EA6",
+    "link-hover": "#075A8A",
+    "border-subtle": "#DCEBF5",
+    "border": "#C6DCF0",
+    "border-strong": "#6F8EAB",
+    "focus": "#0A6EA6",
+    "warm": "#FFC266",
+    "on-warm": "#0F3358",
+    "success": "#0F7A42",
+    "warning": "#8A5300",
+    "danger": "#B3213C",
+    "success-tint": "#E6F7ED",
+    "warning-tint": "#FFF4DD",
+    "danger-tint": "#FDEAEE"
+  },
+  "fonts": {
+    "sans": [
+      "Geist",
+      "-apple-system",
+      "BlinkMacSystemFont",
+      "Segoe UI",
+      "Arial",
+      "sans-serif"
+    ],
+    "mono": [
+      "Geist Mono",
+      "SF Mono",
+      "ui-monospace",
+      "Menlo",
+      "Consolas",
+      "monospace"
+    ],
+    "app": [
+      "system-ui",
+      "-apple-system",
+      "Roboto",
+      "sans-serif"
+    ]
+  },
+  "typography": {
+    "display": {
+      "fontFamily": "Geist",
+      "fontWeight": 800,
+      "fontSize": 64,
+      "lineHeight": 0.95,
+      "letterSpacing": -0.05
+    },
+    "h1": {
+      "fontFamily": "Geist",
+      "fontWeight": 800,
+      "fontSize": 40,
+      "lineHeight": 1.05,
+      "letterSpacing": -0.04
+    },
+    "h2": {
+      "fontFamily": "Geist",
+      "fontWeight": 700,
+      "fontSize": 30,
+      "lineHeight": 1.1,
+      "letterSpacing": -0.03
+    },
+    "h3": {
+      "fontFamily": "Geist",
+      "fontWeight": 700,
+      "fontSize": 20,
+      "lineHeight": 1.25,
+      "letterSpacing": -0.02
+    },
+    "lead": {
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 18,
+      "lineHeight": 1.6,
+      "letterSpacing": 0
+    },
+    "body": {
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 16,
+      "lineHeight": 1.6,
+      "letterSpacing": 0
+    },
+    "small": {
+      "fontFamily": "Geist",
+      "fontWeight": 400,
+      "fontSize": 14,
+      "lineHeight": 1.5,
+      "letterSpacing": 0
+    },
+    "caption": {
+      "fontFamily": "Geist",
+      "fontWeight": 500,
+      "fontSize": 13,
+      "lineHeight": 1.45,
+      "letterSpacing": 0
+    },
+    "label": {
+      "fontFamily": "Geist Mono",
+      "fontWeight": 600,
+      "fontSize": 12,
+      "lineHeight": 1.3,
+      "letterSpacing": 0.12
+    },
+    "code": {
+      "fontFamily": "Geist Mono",
+      "fontWeight": 400,
+      "fontSize": 14,
+      "lineHeight": 1.55,
+      "letterSpacing": 0
+    }
+  },
+  "space": {
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 24,
+    "6": 32,
+    "7": 48,
+    "8": 64,
+    "9": 96
+  },
+  "radius": {
+    "xs": 6,
+    "sm": 10,
+    "md": 20,
+    "lg": 26,
+    "xl": 34,
+    "pill": 999
+  },
+  "contrast": [
+    {
+      "theme": "night",
+      "fg": "text",
+      "bg": "bg",
+      "ratio": 11.95,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "text-body",
+      "bg": "bg",
+      "ratio": 11.1,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "text-body",
+      "bg": "surface",
+      "ratio": 7.63,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "text-muted",
+      "bg": "bg",
+      "ratio": 8.44,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "text-muted",
+      "bg": "surface",
+      "ratio": 5.8,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "text-muted",
+      "bg": "bg-section",
+      "ratio": 7.07,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "accent",
+      "bg": "bg",
+      "ratio": 7.16,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "accent",
+      "bg": "surface",
+      "ratio": 4.92,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "link",
+      "bg": "bg",
+      "ratio": 9.59,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "link",
+      "bg": "surface",
+      "ratio": 6.59,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "on-accent",
+      "bg": "accent",
+      "ratio": 7.7,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "on-accent",
+      "bg": "accent-hover",
+      "ratio": 9.85,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "on-warm",
+      "bg": "warm",
+      "ratio": 8.05,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "success",
+      "bg": "bg",
+      "ratio": 7.3,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "success",
+      "bg": "surface",
+      "ratio": 5.01,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "warning",
+      "bg": "bg",
+      "ratio": 7.44,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "warning",
+      "bg": "surface",
+      "ratio": 5.11,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "danger",
+      "bg": "bg",
+      "ratio": 6.81,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "danger",
+      "bg": "surface",
+      "ratio": 4.68,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "focus",
+      "bg": "bg",
+      "ratio": 7.16,
+      "min": 3
+    },
+    {
+      "theme": "night",
+      "fg": "focus",
+      "bg": "surface",
+      "ratio": 4.92,
+      "min": 3
+    },
+    {
+      "theme": "night",
+      "fg": "border-strong",
+      "bg": "bg",
+      "ratio": 4.27,
+      "min": 3
+    },
+    {
+      "theme": "night",
+      "fg": "border-strong",
+      "bg": "surface",
+      "ratio": 3.29,
+      "min": 3
+    },
+    {
+      "theme": "night",
+      "fg": "link",
+      "bg": "accent-tint",
+      "ratio": 7.02,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "accent",
+      "bg": "accent-tint",
+      "ratio": 5.24,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "text",
+      "bg": "accent-tint",
+      "ratio": 8.75,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "text-body",
+      "bg": "accent-tint",
+      "ratio": 8.13,
+      "min": 4.5
+    },
+    {
+      "theme": "night",
+      "fg": "text-muted",
+      "bg": "accent-tint",
+      "ratio": 6.18,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "text",
+      "bg": "bg",
+      "ratio": 13.52,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "text-body",
+      "bg": "bg",
+      "ratio": 11.99,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "text-body",
+      "bg": "surface",
+      "ratio": 12.85,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "text-muted",
+      "bg": "bg",
+      "ratio": 5.21,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "text-muted",
+      "bg": "surface",
+      "ratio": 5.58,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "text-muted",
+      "bg": "bg-section",
+      "ratio": 4.77,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "accent",
+      "bg": "bg",
+      "ratio": 5.17,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "accent",
+      "bg": "surface",
+      "ratio": 5.54,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "link",
+      "bg": "bg",
+      "ratio": 5.17,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "link",
+      "bg": "surface",
+      "ratio": 5.54,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "on-accent",
+      "bg": "accent",
+      "ratio": 5.54,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "on-accent",
+      "bg": "accent-hover",
+      "ratio": 7.4,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "on-warm",
+      "bg": "warm",
+      "ratio": 8.05,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "success",
+      "bg": "bg",
+      "ratio": 5.05,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "success",
+      "bg": "surface",
+      "ratio": 5.41,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "warning",
+      "bg": "bg",
+      "ratio": 5.91,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "warning",
+      "bg": "surface",
+      "ratio": 6.33,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "danger",
+      "bg": "bg",
+      "ratio": 6.13,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "danger",
+      "bg": "surface",
+      "ratio": 6.56,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "focus",
+      "bg": "bg",
+      "ratio": 5.17,
+      "min": 3
+    },
+    {
+      "theme": "day",
+      "fg": "focus",
+      "bg": "surface",
+      "ratio": 5.54,
+      "min": 3
+    },
+    {
+      "theme": "day",
+      "fg": "border-strong",
+      "bg": "bg",
+      "ratio": 3.2,
+      "min": 3
+    },
+    {
+      "theme": "day",
+      "fg": "border-strong",
+      "bg": "surface",
+      "ratio": 3.42,
+      "min": 3
+    },
+    {
+      "theme": "day",
+      "fg": "link",
+      "bg": "accent-tint",
+      "ratio": 4.97,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "accent",
+      "bg": "accent-tint",
+      "ratio": 4.97,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "text",
+      "bg": "accent-tint",
+      "ratio": 13.01,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "text-body",
+      "bg": "accent-tint",
+      "ratio": 11.54,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "text-muted",
+      "bg": "accent-tint",
+      "ratio": 5.01,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "success",
+      "bg": "success-tint",
+      "ratio": 4.87,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "warning",
+      "bg": "warning-tint",
+      "ratio": 5.8,
+      "min": 4.5
+    },
+    {
+      "theme": "day",
+      "fg": "danger",
+      "bg": "danger-tint",
+      "ratio": 5.68,
+      "min": 4.5
+    }
+  ]
+}

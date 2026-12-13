@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://werkbuch.boesger.com/sitemap.xml
