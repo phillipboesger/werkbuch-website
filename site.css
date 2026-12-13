@@ -14,7 +14,7 @@ img { max-width: 100%; height: auto; display: block; }
 .hero { padding: clamp(40px, 7vw, 88px) 0 clamp(32px, 5vw, 64px); }
 .hero-grid { display: grid; gap: var(--space-7); grid-template-columns: minmax(0, 1fr); align-items: center; }
 .hero-copy { display: grid; gap: var(--space-5); }
-.hero h1 { font-size: clamp(2.4rem, 5.4vw, 4rem); }
+.hero h1 { font-size: clamp(2rem, 3.8vw, 2.9rem); }
 .hero h1 span { color: var(--color-accent); }
 
 .section-alt { background: var(--color-bg-section); }
@@ -55,7 +55,7 @@ img { max-width: 100%; height: auto; display: block; }
 .site-footer .bd-container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); }
 
 @media (min-width: 900px) {
-  .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
   .site-header nav { display: none; }
