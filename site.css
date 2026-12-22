@@ -94,7 +94,7 @@ img {
   outline: var(--size-focus-ring) solid var(--color-focus);
   outline-offset: var(--space-1);
 }
-.mobile-actions {
+.site-header > .mobile-actions {
   display: none;
 }
 
@@ -568,7 +568,11 @@ img {
   font-size: 38px;
 }
 .install-store {
-  padding-block: var(--space-5);
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--space-5) var(--space-4);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
 }
 .install-store > p {
   color: var(--color-text-muted);
@@ -827,6 +831,13 @@ img {
   .store-copy b {
     width: 100%;
     box-sizing: border-box;
+    white-space: nowrap;
+    padding-inline: var(--space-2);
+  }
+  .qr,
+  .qr-placeholder {
+    width: 88px;
+    height: 88px;
   }
   .site-footer .bd-container {
     display: grid;
@@ -865,4 +876,14 @@ img {
 
 .prose {
   overflow-wrap: anywhere;
+}
+
+/* Nur für Screenreader sichtbar */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
