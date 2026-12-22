@@ -1,237 +1,638 @@
 <!doctype html>
 <html lang="de" data-theme="night">
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Werkbuch: Stunden für die Kundenabrechnung im Handwerk</title>
-  <meta name="description" content="Dein Team erfasst auf dem Handy, wie lange es auf welcher Baustelle war, auch ohne Netz. Im Büro wird daraus der Nachweis für den Kunden.">
-  <link rel="canonical" href="https://werkbuch.boesger.com/">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="de_DE">
-  <meta property="og:title" content="Werkbuch">
-  <meta property="og:description" content="Stunden je Baustelle auf dem Handy erfassen, auch ohne Netz. Für die Kundenabrechnung im Handwerk.">
-  <meta property="og:url" content="https://werkbuch.boesger.com/">
-  <meta property="og:image" content="https://werkbuch.boesger.com/assets/screens/uebersicht.webp">
-  <link rel="icon" href="assets/werkbuch-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="brand/fonts.css">
-  <link rel="stylesheet" href="brand/tokens.css">
-  <link rel="stylesheet" href="brand/components.css">
-  <link rel="stylesheet" href="site.css">
-  <script src="assets/site.js" defer></script>
-</head>
-<body class="bd bd-stage">
-  <a class="bd-btn bd-btn--secondary skip" href="#inhalt">Zum Inhalt springen</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Werkbuch: Stunden für die Kundenabrechnung im Handwerk</title>
+    <meta
+      name="description"
+      content="Dein Team erfasst auf dem Handy, wie lange es auf welcher Baustelle war, auch ohne Netz. Im Büro wird daraus der Nachweis für den Kunden."
+    />
+    <link rel="canonical" href="https://werkbuch.boesger.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content="Werkbuch" />
+    <meta
+      property="og:description"
+      content="Stunden je Baustelle auf dem Handy erfassen, auch ohne Netz. Für die Kundenabrechnung im Handwerk."
+    />
+    <meta property="og:url" content="https://werkbuch.boesger.com/" />
+    <meta
+      property="og:image"
+      content="https://werkbuch.boesger.com/assets/screens/uebersicht.webp"
+    />
+    <link rel="icon" href="assets/werkbuch-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="brand/fonts.css" />
+    <link rel="stylesheet" href="brand/tokens.css" />
+    <link rel="stylesheet" href="brand/components.css" />
+    <link rel="stylesheet" href="site.css" />
+    <script src="assets/site.js" defer></script>
+  </head>
+  <body class="bd bd-stage">
+    <a class="bd-btn bd-btn--secondary skip" href="#inhalt"
+      >Zum Inhalt springen</a
+    >
 
-  <header class="site-header">
-    <div class="bd-container">
-      <a class="brand" href="/"><img src="assets/werkbuch-icon.svg" alt="" width="32" height="32">Werkbuch</a>
-      <nav class="bd-nav" aria-label="Hauptnavigation">
-        <a class="bd-nav__pill" href="#baustelle">Auf der Baustelle</a>
-        <a class="bd-nav__pill" href="#buero">Im Büro</a>
-        <a class="bd-nav__pill" href="#daten">Daten</a>
-        <a class="bd-nav__pill" href="#fragen">Fragen</a>
-        <a class="bd-nav__pill" href="#laden">App laden</a>
+    <header class="site-header">
+      <div class="bd-container">
+        <a class="brand" href="/"
+          ><img
+            src="assets/werkbuch-icon.svg"
+            alt=""
+            width="32"
+            height="32"
+          />Werkbuch</a
+        >
+        <nav class="bd-nav" aria-label="Hauptnavigation">
+          <a class="bd-nav__pill" href="#baustelle">Auf der Baustelle</a>
+          <a class="bd-nav__pill" href="#buero">Im Büro</a>
+          <a class="bd-nav__pill" href="#daten">Daten</a>
+          <a class="bd-nav__pill" href="#fragen">Fragen</a>
+          <a class="bd-nav__pill" href="#laden">App laden</a>
+          <a class="bd-nav__pill nav-pilot" href="#pilot">Pilotplatz</a>
+        </nav>
+        <a class="bd-btn bd-btn--primary bd-btn--sm" href="#pilot"
+          >Pilotplatz</a
+        >
+      </div>
+      <nav class="mobile-actions bd-container" aria-label="Schnellzugriff">
+        <a href="#laden">App laden</a><a href="#pilot">Pilotplatz</a>
       </nav>
-      <a class="bd-btn bd-btn--primary bd-btn--sm" href="#pilot">Pilotplatz</a>
-    </div>
-  </header>
+    </header>
 
-  <main id="inhalt">
-    <section class="hero">
-      <div class="bd-container hero-grid">
-        <div class="hero-copy">
-          <p class="bd-eyebrow">Für Handwerksbetriebe mit Baustellen</p>
-          <h1 class="bd-display">Stunden je Baustelle.<br><span>Einfach erledigt.</span></h1>
-          <p class="bd-lead">Dein Team trägt auf dem Handy ein, wie lange es auf welcher Baustelle gearbeitet hat. Im Büro wird daraus ein Nachweis für den Kunden ohne Namen und eine Excel-Datei für dich mit Namen.</p>
-          <div class="bd-actions">
-            <a class="bd-btn bd-btn--primary bd-btn--stage bd-btn--lg" href="#pilot">Pilotplatz anfragen</a>
-            <a class="bd-btn bd-btn--secondary bd-btn--lg" href="#baustelle">So funktioniert es</a>
+    <main id="inhalt">
+      <section class="hero">
+        <div class="bd-container hero-grid">
+          <div class="hero-copy" data-hero-copy>
+            <p class="bd-eyebrow">Für Handwerksbetriebe mit Baustellen</p>
+            <h1 class="bd-display">
+              Stunden je Baustelle.<br /><span>Einfach erledigt.</span>
+            </h1>
+            <p class="bd-lead">
+              Dein Team trägt auf dem Handy ein, wie lange es auf welcher
+              Baustelle gearbeitet hat. Im Büro wird daraus ein Nachweis für den
+              Kunden ohne Namen und eine Excel-Datei für dich mit Namen.
+            </p>
+            <div class="bd-actions">
+              <a
+                class="bd-btn bd-btn--primary bd-btn--stage bd-btn--lg"
+                href="#pilot"
+                >Pilotplatz anfragen</a
+              >
+              <a class="bd-btn bd-btn--secondary bd-btn--lg" href="#baustelle"
+                >So funktioniert es</a
+              >
+            </div>
+            <p class="bd-small bd-muted">
+              Pilotplätze ab Januar 2027, Preis auf Anfrage. Entwickelt mit
+              einem Zimmereibetrieb im Allgäu.
+            </p>
           </div>
-          <p class="bd-small bd-muted">Pilotplätze ab Januar 2027, Preis auf Anfrage. Entwickelt mit einem Zimmereibetrieb im Allgäu.</p>
-        </div>
-        <figure class="shot hero-shot" data-float>
-          <img src="assets/screens/uebersicht.webp" width="1600" height="1000" alt="Übersicht in der Verwaltung mit offenen Fällen und den Wochenstunden je Mitarbeiter">
-          <figcaption class="bd-caption bd-muted">Die Übersicht im Büro. Alle Namen und Baustellen auf dieser Seite sind erfunden.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="flow-section" aria-label="Von der Baustelle zur Abrechnung"><div class="bd-container flow" data-reveal><span>Baustelle</span><i aria-hidden="true">→</i><span>Sync</span><i aria-hidden="true">→</i><span>Büro</span><i aria-hidden="true">→</i><span>Kunden-PDF</span></div></section>
-    <section class="bd-section section-alt" aria-labelledby="h-problem">
-      <div class="bd-container">
-        <div class="section-head">
-          <p class="bd-eyebrow">Worum es geht</p>
-          <h2 class="bd-h2" id="h-problem">Abrechnen ohne Zettelsuche</h2>
-          <p class="bd-lead">Wenn Stunden auf Zetteln, in Nachrichten und im Kopf liegen, fängt die Rechnung mit Nachfragen an. Werkbuch sammelt sie an einem Ort, je Baustelle und Tag.</p>
-        </div>
-        <div class="bd-grid">
-          <article class="bd-card">
-            <h3 class="bd-h3">Am selben Tag eingetragen</h3>
-            <p class="bd-muted">Drei Schritte auf dem Handy. Fehlt ein Tag, erinnert die App.</p>
-          </article>
-          <article class="bd-card">
-            <h3 class="bd-h3">Je Baustelle und Kunde</h3>
-            <p class="bd-muted">Jede Stunde hängt an einer Baustelle, jede Baustelle an einem Kunden. Notizen und Fotos liegen direkt dabei.</p>
-          </article>
-          <article class="bd-card">
-            <h3 class="bd-h3">Fertig zum Weitergeben</h3>
-            <p class="bd-muted">Zeitraum und Baustelle wählen, PDF für den Kunden erzeugen, auf Wunsch mit Fotos.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="bd-section" id="baustelle" aria-labelledby="h-baustelle">
-      <div class="bd-container">
-        <div class="section-head">
-          <p class="bd-eyebrow">Auf der Baustelle</p>
-          <h2 class="bd-h2" id="h-baustelle">Drei Schritte, auch mit Handschuhen</h2>
-          <p class="bd-lead">Große Flächen zum Tippen, kein Warten auf das Netz. Im Keller oder auf dem Dach speichert die App alles auf dem Handy und sendet es, sobald sie wieder offen ist und Netz hat.</p>
-        </div>
-        <div class="bd-grid">
-          <article class="bd-card"><div class="step-num">1</div><h3 class="bd-h3">Wo warst du?</h3><p class="bd-muted">Baustelle antippen.</p></article>
-          <article class="bd-card"><div class="step-num">2</div><h3 class="bd-h3">Wie lange?</h3><p class="bd-muted">Stunden wählen. Keine Uhrzeiten nötig.</p></article>
-          <article class="bd-card"><div class="step-num">3</div><h3 class="bd-h3">Was hast du gemacht?</h3><p class="bd-muted">Kurz notieren, das steht später im Kunden-PDF. Fotos sind freiwillig.</p></article>
-        </div>
-        <ul class="phones">
-          <li><figure class="phone">
-            <img src="assets/screens/iphone-tage.webp" width="600" height="1304" alt="App: Wochenansicht mit erfassten Tagen" loading="lazy">
-            <figcaption class="bd-small bd-muted"><strong>Die eigene Woche</strong>Was eingetragen ist und was noch fehlt.</figcaption>
-          </figure></li>
-          <li><figure class="phone">
-            <img src="assets/screens/iphone-erfassen.webp" width="600" height="1304" alt="App: Auswahl der Stunden für eine Baustelle" loading="lazy">
-            <figcaption class="bd-small bd-muted"><strong>Stunden erfassen</strong>Stunden einstellen, ohne Tastatur.</figcaption>
-          </figure></li>
-          <li><figure class="phone">
-            <img src="assets/screens/iphone-baustelle.webp" width="600" height="1304" alt="App: Seite einer Baustelle mit Adresse, Route und Baustellennotiz" loading="lazy">
-            <figcaption class="bd-small bd-muted"><strong>Die Baustelle dabei</strong>Adresse, Route, Fotos, Notizen und die Unterschrift des Kunden.</figcaption>
-          </figure></li>
-        </ul>
-        <figure class="shot tablet">
-          <img src="assets/screens/ipad-tage.webp" width="1600" height="1112" alt="App auf dem iPad: Wochenliste links, offene Aufgaben rechts" loading="lazy">
-          <figcaption class="bd-small bd-muted"><strong>Auch auf dem Tablet</strong>Eigenes Layout für das iPad, kein vergrößertes Telefon.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="bd-section section-alt" id="buero" aria-labelledby="h-buero">
-      <div class="bd-container">
-        <div class="section-head">
-          <p class="bd-eyebrow">Im Büro</p>
-          <h2 class="bd-h2" id="h-buero">Im Browser sehen, was offen ist</h2>
-          <p class="bd-lead">Baustellen, Kunden und Personen anlegen, fehlende Stunden nachtragen, Krankmeldungen beantworten und abrechnen.</p>
-        </div>
-        <figure class="shot shot-wide">
-          <img src="assets/screens/zeiten-woche.webp" width="1600" height="1000" alt="Zeiten der Woche je Mitarbeiter und Tag" loading="lazy">
-          <figcaption class="bd-small bd-muted"><strong>Zeiten</strong>Woche, Monat, Tag oder Liste. Nachtragen, ändern und eine Nachbesserung anfordern.</figcaption>
-        </figure>
-        <div class="shots">
-          <figure class="shot">
-            <img src="assets/screens/baustelle-detail.webp" width="1600" height="1000" alt="Seite einer Baustelle mit Notizen, Fotos und Stunden" loading="lazy">
-            <figcaption class="bd-small bd-muted"><strong>Baustellen</strong>Stunden, Notizen, Fotos, Team und Kunde auf einer Seite. Anfragen mit Besichtigungstermin.</figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="assets/screens/abwesenheiten.webp" width="1600" height="1000" alt="Abwesenheiten mit einer offenen Krankmeldung und Kalender" loading="lazy">
-            <figcaption class="bd-small bd-muted"><strong>Abwesenheiten</strong>Krankmeldungen mit Attest, Urlaub, Betriebsferien und Feiertage.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="bd-section" aria-labelledby="h-export">
-      <div class="bd-container">
-        <div class="section-head">
-          <p class="bd-eyebrow">Abrechnen</p>
-          <h2 class="bd-h2" id="h-export">Ein PDF für den Kunden, ohne Namen</h2>
-        </div>
-        <div class="split">
-          <div class="bd-stack">
-            <ul class="checks">
-              <li><strong>Kunden-PDF:</strong> Baustelle, Tage, Stunden und Arbeitsnotizen, auf Wunsch mit Fotos. Ohne Mitarbeiterspalte; Namen aus deinem Team werden in Notizen ausgeblendet.</li>
-              <li><strong>Excel für den Betrieb:</strong> Stunden je Person, mit Namen.</li>
-              <li><strong>Monatsabrechnung:</strong> eine Excel-Datei, die du an die Steuerkanzlei geben kannst.</li>
-              <li><strong>Sperren beim Export:</strong> voreingestellt. Abgerechnete Einträge ändert dann nur noch das Büro.</li>
-            </ul>
-            <p class="bd-muted">Werkbuch schreibt keine Rechnungen. Es liefert die Stunden, die hineingehören.</p>
+          <div class="hero-art" data-float>
+            <figure class="shot hero-shot">
+              <img
+                src="assets/screens/uebersicht.webp"
+                width="1600"
+                height="1000"
+                alt="Übersicht in der Verwaltung mit offenen Fällen und den Wochenstunden je Mitarbeiter"
+              />
+              <figcaption class="bd-caption bd-muted">
+                Die Übersicht im Büro. Alle Namen und Baustellen auf dieser
+                Seite sind erfunden.
+              </figcaption>
+            </figure>
+            <figure class="hero-phone hero-phone-back">
+              <img
+                src="assets/screens/iphone-tage.webp"
+                alt="Werkbuch App mit Wochenübersicht"
+                width="600"
+                height="1304"
+              />
+            </figure>
+            <figure class="hero-phone hero-phone-front">
+              <img
+                src="assets/screens/iphone-erfassen.webp"
+                alt="Werkbuch App: Stunden für eine Baustelle erfassen"
+                width="600"
+                height="1304"
+              />
+            </figure>
+            <div class="sync-chip">
+              <span class="sync-dot"></span
+              ><span class="sync-label">offline gespeichert</span>
+            </div>
           </div>
-          <figure class="shot">
-            <img src="assets/screens/kunden-pdf-1.webp" width="1200" height="1697" alt="Erste Seite eines Kunden-PDF mit Tagen und Stunden einer Baustelle" loading="lazy">
+        </div>
+      </section>
+
+      <section
+        class="flow-section"
+        aria-label="Von der Baustelle zur Abrechnung"
+      >
+        <div class="bd-container flow" data-reveal>
+          <svg
+            class="flow-graphic"
+            viewBox="0 0 1000 110"
+            role="img"
+            aria-labelledby="flow-title"
+          >
+            <title id="flow-title">
+              Von der Baustelle über Sync und Büro bis zum Kunden-PDF
+            </title>
+            <path class="flow-track" d="M80 55 H920" />
+            <path class="flow-dash" d="M80 55 H920" />
+            <circle class="flow-packet" cx="80" cy="55" r="8" />
+            <g class="flow-node" transform="translate(80 55)">
+              <circle r="24" />
+              <path d="M-10 5h20M-7 5V-5l7-6 7 6v10M-3 5v-6h6v6" />
+            </g>
+            <g class="flow-node" transform="translate(360 55)">
+              <circle r="24" />
+              <path d="M-10 0h18m-5-6 6 6-6 6M10 10H-8m5-6-6 6 6 6" />
+            </g>
+            <g class="flow-node" transform="translate(640 55)">
+              <circle r="24" />
+              <path d="M-10 9V-8h20V9M-14 12h28M-4-3h8" />
+            </g>
+            <g class="flow-node" transform="translate(920 55)">
+              <circle r="24" />
+              <path d="M-8-12h11l6 6v18H-8zM3-12v7h6M-4 0h9M-4 5h9" />
+            </g>
+          </svg>
+          <div class="flow-labels">
+            <span>Baustelle</span><span>Sync</span><span>Büro</span
+            ><span>Kunden-PDF</span>
+          </div>
+        </div>
+      </section>
+      <section class="bd-section section-alt" aria-labelledby="h-problem">
+        <div class="bd-container">
+          <div class="section-head">
+            <p class="bd-eyebrow">Worum es geht</p>
+            <h2 class="bd-h2" id="h-problem">Abrechnen ohne Zettelsuche</h2>
+            <p class="bd-lead">
+              Wenn Stunden auf Zetteln, in Nachrichten und im Kopf liegen, fängt
+              die Rechnung mit Nachfragen an. Werkbuch sammelt sie an einem Ort,
+              je Baustelle und Tag.
+            </p>
+          </div>
+          <div class="bd-grid" data-stagger>
+            <article class="bd-card">
+              <h3 class="bd-h3">Am selben Tag eingetragen</h3>
+              <p class="bd-muted">
+                Drei Schritte auf dem Handy. Fehlt ein Tag, erinnert die App.
+              </p>
+            </article>
+            <article class="bd-card">
+              <h3 class="bd-h3">Je Baustelle und Kunde</h3>
+              <p class="bd-muted">
+                Jede Stunde hängt an einer Baustelle, jede Baustelle an einem
+                Kunden. Notizen und Fotos liegen direkt dabei.
+              </p>
+            </article>
+            <article class="bd-card">
+              <h3 class="bd-h3">Fertig zum Weitergeben</h3>
+              <p class="bd-muted">
+                Zeitraum und Baustelle wählen, PDF für den Kunden erzeugen, auf
+                Wunsch mit Fotos.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="bd-section" id="baustelle" aria-labelledby="h-baustelle">
+        <div class="bd-container">
+          <div class="section-head">
+            <p class="bd-eyebrow">Auf der Baustelle</p>
+            <h2 class="bd-h2" id="h-baustelle">
+              Drei Schritte, auch mit Handschuhen
+            </h2>
+            <p class="bd-lead">
+              Große Flächen zum Tippen, kein Warten auf das Netz. Im Keller oder
+              auf dem Dach speichert die App alles auf dem Handy und sendet es,
+              sobald sie wieder offen ist und Netz hat.
+            </p>
+          </div>
+          <div class="bd-grid" data-stagger>
+            <article class="bd-card">
+              <div class="step-num">1</div>
+              <h3 class="bd-h3">Wo warst du?</h3>
+              <p class="bd-muted">Baustelle antippen.</p>
+            </article>
+            <article class="bd-card">
+              <div class="step-num">2</div>
+              <h3 class="bd-h3">Wie lange?</h3>
+              <p class="bd-muted">Stunden wählen. Keine Uhrzeiten nötig.</p>
+            </article>
+            <article class="bd-card">
+              <div class="step-num">3</div>
+              <h3 class="bd-h3">Was hast du gemacht?</h3>
+              <p class="bd-muted">
+                Kurz notieren, das steht später im Kunden-PDF. Fotos sind
+                freiwillig.
+              </p>
+            </article>
+          </div>
+          <ul class="phones" data-stagger>
+            <li>
+              <figure class="phone">
+                <img
+                  src="assets/screens/iphone-tage.webp"
+                  width="600"
+                  height="1304"
+                  alt="App: Wochenansicht mit erfassten Tagen"
+                  loading="lazy"
+                />
+                <figcaption class="bd-small bd-muted">
+                  <strong>Die eigene Woche</strong>Was eingetragen ist und was
+                  noch fehlt.
+                </figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="phone">
+                <img
+                  src="assets/screens/iphone-erfassen.webp"
+                  width="600"
+                  height="1304"
+                  alt="App: Auswahl der Stunden für eine Baustelle"
+                  loading="lazy"
+                />
+                <figcaption class="bd-small bd-muted">
+                  <strong>Stunden erfassen</strong>Stunden einstellen, ohne
+                  Tastatur.
+                </figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="phone">
+                <img
+                  src="assets/screens/iphone-baustelle.webp"
+                  width="600"
+                  height="1304"
+                  alt="App: Seite einer Baustelle mit Adresse, Route und Baustellennotiz"
+                  loading="lazy"
+                />
+                <figcaption class="bd-small bd-muted">
+                  <strong>Die Baustelle dabei</strong>Adresse, Route, Fotos,
+                  Notizen und die Unterschrift des Kunden.
+                </figcaption>
+              </figure>
+            </li>
+          </ul>
+          <figure class="shot tablet">
+            <img
+              src="assets/screens/ipad-tage.webp"
+              width="1600"
+              height="1112"
+              alt="App auf dem iPad: Wochenliste links, offene Aufgaben rechts"
+              loading="lazy"
+            />
+            <figcaption class="bd-small bd-muted">
+              <strong>Auch auf dem Tablet</strong>Eigenes Layout für das iPad,
+              kein vergrößertes Telefon.
+            </figcaption>
           </figure>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="bd-section section-alt" aria-labelledby="h-nicht">
+      <section
+        class="bd-section section-alt"
+        id="buero"
+        aria-labelledby="h-buero"
+      >
+        <div class="bd-container">
+          <div class="section-head">
+            <p class="bd-eyebrow">Im Büro</p>
+            <h2 class="bd-h2" id="h-buero">Im Browser sehen, was offen ist</h2>
+            <p class="bd-lead">
+              Baustellen, Kunden und Personen anlegen, fehlende Stunden
+              nachtragen, Krankmeldungen beantworten und abrechnen.
+            </p>
+          </div>
+          <figure class="shot shot-wide">
+            <img
+              src="assets/screens/zeiten-woche.webp"
+              width="1600"
+              height="1000"
+              alt="Zeiten der Woche je Mitarbeiter und Tag"
+              loading="lazy"
+            />
+            <figcaption class="bd-small bd-muted">
+              <strong>Zeiten</strong>Woche, Monat, Tag oder Liste. Nachtragen,
+              ändern und eine Nachbesserung anfordern.
+            </figcaption>
+          </figure>
+          <div class="shots">
+            <figure class="shot">
+              <img
+                src="assets/screens/baustelle-detail.webp"
+                width="1600"
+                height="1000"
+                alt="Seite einer Baustelle mit Notizen, Fotos und Stunden"
+                loading="lazy"
+              />
+              <figcaption class="bd-small bd-muted">
+                <strong>Baustellen</strong>Stunden, Notizen, Fotos, Team und
+                Kunde auf einer Seite. Anfragen mit Besichtigungstermin.
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <img
+                src="assets/screens/abwesenheiten.webp"
+                width="1600"
+                height="1000"
+                alt="Abwesenheiten mit einer offenen Krankmeldung und Kalender"
+                loading="lazy"
+              />
+              <figcaption class="bd-small bd-muted">
+                <strong>Abwesenheiten</strong>Krankmeldungen mit Attest, Urlaub,
+                Betriebsferien und Feiertage.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="bd-section" aria-labelledby="h-export">
+        <div class="bd-container">
+          <div class="section-head">
+            <p class="bd-eyebrow">Abrechnen</p>
+            <h2 class="bd-h2" id="h-export">
+              Ein PDF für den Kunden, ohne Namen
+            </h2>
+          </div>
+          <div class="split">
+            <div class="bd-stack">
+              <ul class="checks">
+                <li>
+                  <strong>Kunden-PDF:</strong> Baustelle, Tage, Stunden und
+                  Arbeitsnotizen, auf Wunsch mit Fotos. Ohne Mitarbeiterspalte;
+                  Namen aus deinem Team werden in Notizen ausgeblendet.
+                </li>
+                <li>
+                  <strong>Excel für den Betrieb:</strong> Stunden je Person, mit
+                  Namen.
+                </li>
+                <li>
+                  <strong>Monatsabrechnung:</strong> eine Excel-Datei, die du an
+                  die Steuerkanzlei geben kannst.
+                </li>
+                <li>
+                  <strong>Sperren beim Export:</strong> voreingestellt.
+                  Abgerechnete Einträge ändert dann nur noch das Büro.
+                </li>
+              </ul>
+              <p class="bd-muted">
+                Werkbuch schreibt keine Rechnungen. Es liefert die Stunden, die
+                hineingehören.
+              </p>
+            </div>
+            <figure class="shot">
+              <img
+                src="assets/screens/kunden-pdf-1.webp"
+                width="1200"
+                height="1697"
+                alt="Erste Seite eines Kunden-PDF mit Tagen und Stunden einer Baustelle"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="bd-section section-alt" aria-labelledby="h-nicht">
+        <div class="bd-container">
+          <div class="section-head">
+            <p class="bd-eyebrow">Klar abgegrenzt</p>
+            <h2 class="bd-h2" id="h-nicht">Werkbuch überwacht niemanden</h2>
+            <p class="bd-lead">
+              Es ist ein Werkzeug für die Abrechnung. Das macht es für das Team
+              leicht, mitzumachen.
+            </p>
+          </div>
+          <div class="bd-grid" data-stagger>
+            <article class="bd-card">
+              <h3 class="bd-h3">Keine Stempeluhr</h3>
+              <p class="bd-muted">
+                Keine Anwesenheitskontrolle. Uhrzeiten und Pause nur, wenn
+                jemand sie selbst angibt.
+              </p>
+            </article>
+            <article class="bd-card">
+              <h3 class="bd-h3">Kein Standort</h3>
+              <p class="bd-muted">
+                Kein GPS, keine Bewegungen. Die App fragt den Standort nicht ab.
+              </p>
+            </article>
+            <article class="bd-card">
+              <h3 class="bd-h3">Kein Blick zu Kollegen</h3>
+              <p class="bd-muted">
+                Niemand im Team sieht die Stunden oder Abwesenheiten der
+                anderen.
+              </p>
+            </article>
+            <article class="bd-card">
+              <h3 class="bd-h3">Kein Arbeitszeitnachweis</h3>
+              <p class="bd-muted">
+                Werkbuch ersetzt nicht die Arbeitszeiterfassung nach dem
+                Arbeitszeitgesetz.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="bd-section" id="daten" aria-labelledby="h-daten">
+        <div class="bd-container">
+          <div class="section-head">
+            <p class="bd-eyebrow">Daten</p>
+            <h2 class="bd-h2" id="h-daten">
+              Wo die Daten deines Betriebs liegen
+            </h2>
+          </div>
+          <ul class="checks faq">
+            <li>
+              Auf einem eigenen Server in Deutschland. Die Daten jedes Betriebs
+              sind von denen anderer getrennt.
+            </li>
+            <li>
+              Die Verbindung läuft über einen verschlüsselten Tunnel von
+              Cloudflare (USA); Cloudflare entschlüsselt den Verkehr dabei
+              technisch bedingt. Mitteilungen auf das Handy stellen Apple und
+              Google zu.
+            </li>
+            <li>
+              Sicherungskopien werden jede Nacht erstellt. Kopien außerhalb des
+              Servers liegen verschlüsselt in Apple iCloud.
+            </li>
+            <li>
+              Dein Betrieb bleibt für die Daten verantwortlich. Vor dem Start
+              schließen wir einen Vertrag zur Auftragsverarbeitung nach Art. 28
+              DSGVO.
+            </li>
+            <li>Keine Werbung, kein Tracking, kein Profiling.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section
+        class="bd-section section-alt"
+        id="fragen"
+        aria-labelledby="h-fragen"
+      >
+        <div class="bd-container">
+          <div class="section-head">
+            <p class="bd-eyebrow">Häufige Fragen</p>
+            <h2 class="bd-h2" id="h-fragen">Kurz beantwortet</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Funktioniert es ohne Netz?</summary>
+              <p>
+                Ja. Erfassen geht auch ohne Netz. Die App speichert auf dem
+                Handy und sendet, sobald sie wieder offen ist und Verbindung
+                hat. Lehnt der Server etwas ab, sieht der Mitarbeiter den Grund.
+                Es geht nichts still verloren.
+              </p>
+            </details>
+            <details>
+              <summary>Welche Geräte brauchen wir?</summary>
+              <p>
+                Die App läuft auf iPhone, iPad und Android, auch auf privaten
+                Handys. Das Büro arbeitet im Browser.
+              </p>
+            </details>
+            <details>
+              <summary>Wie melden sich Mitarbeiter an?</summary>
+              <p>
+                Mit einem sechsstelligen Code aus dem Büro. Der Code gilt 48
+                Stunden.
+              </p>
+            </details>
+            <details>
+              <summary>Was sieht das Büro?</summary>
+              <p>
+                Tag, Baustelle, Stunden, Notizen und Fotos, dazu Abwesenheiten
+                und Krankmeldungen. Uhrzeiten von–bis nur, wenn der Mitarbeiter
+                sie angibt. Keinen Standort.
+              </p>
+            </details>
+            <details>
+              <summary>Wer trägt Urlaub ein?</summary>
+              <p>
+                Das Büro. Mitarbeiter melden sich in der App krank, mit Attest,
+                wenn eines da ist. Feiertage und Betriebsferien erscheinen nicht
+                als fehlende Tage.
+              </p>
+            </details>
+            <details>
+              <summary>Was kostet es?</summary>
+              <p>
+                Den Preis für die Pilotplätze nennen wir auf Anfrage. Er richtet
+                sich nach der Größe deines Betriebs.
+              </p>
+            </details>
+            <details>
+              <summary>Passt es auch ohne Zimmerei?</summary>
+              <p>
+                Werkbuch ist mit einer Zimmerei entstanden. Es passt zu
+                Betrieben, die auf Baustellen arbeiten und Stunden an Kunden
+                berechnen, etwa mit drei bis zwanzig Leuten.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="bd-section store-section"
+        id="laden"
+        aria-labelledby="h-laden"
+      >
+        <div class="bd-container">
+          <div class="section-head">
+            <p class="bd-eyebrow">App laden</p>
+            <h2 class="bd-h2" id="h-laden">Werkbuch aufs Handy</h2>
+            <p class="bd-lead">
+              Android: direkt bei Google Play. iPhone und iPad: bald im App
+              Store.
+            </p>
+          </div>
+          <div class="store-grid">
+            <a
+              class="store-card play-card"
+              href="https://play.google.com/store/apps/details?id=com.boesger.zeitenReporting"
+              target="_blank"
+              rel="noopener"
+              ><img
+                class="qr"
+                src="assets/qr/google-play.svg"
+                alt="QR-Code zum Werkbuch-Eintrag bei Google Play"
+              /><span class="store-copy"
+                ><strong>Google Play</strong
+                ><small>Werkbuch: Stunden im Handwerk</small
+                ><b
+                  >Bei Google Play laden <span aria-hidden="true">↗</span></b
+                ></span
+              ></a
+            >
+            <div class="store-card store-disabled" aria-disabled="true">
+              <div class="qr qr-placeholder" aria-hidden="true">⌛</div>
+              <span class="store-copy"
+                ><strong>Apple App Store</strong
+                ><small>Für iPhone und iPad</small
+                ><b>Bald im App Store</b></span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="bd-section" id="pilot" aria-labelledby="h-pilot">
+        <div class="bd-container">
+          <div class="cta bd-card bd-card--glass">
+            <p class="bd-eyebrow">Pilotplätze ab Januar 2027</p>
+            <h2 class="bd-h2" id="h-pilot">Probier es mit deinem Team aus</h2>
+            <p class="bd-lead">
+              Erst ein kurzes Gespräch: Wie erfasst ihr heute Stunden? Dann
+              richte ich euren Zugang ein, und die ersten Wochen laufen neben
+              dem Zettel. So geht nichts verloren.
+            </p>
+            <a
+              class="bd-btn bd-btn--primary bd-btn--stage bd-btn--lg"
+              href="https://boesger.com/contact"
+              >Pilotplatz anfragen</a
+            >
+            <p class="bd-small bd-muted">
+              Die Anfrage geht über das Kontaktformular auf boesger.com. Du
+              nutzt Werkbuch schon?
+              <a class="bd-link" href="app/">Zur App-Installation</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
       <div class="bd-container">
-        <div class="section-head">
-          <p class="bd-eyebrow">Klar abgegrenzt</p>
-          <h2 class="bd-h2" id="h-nicht">Werkbuch überwacht niemanden</h2>
-          <p class="bd-lead">Es ist ein Werkzeug für die Abrechnung. Das macht es für das Team leicht, mitzumachen.</p>
-        </div>
-        <div class="bd-grid">
-          <article class="bd-card"><h3 class="bd-h3">Keine Stempeluhr</h3><p class="bd-muted">Keine Anwesenheitskontrolle. Uhrzeiten und Pause nur, wenn jemand sie selbst angibt.</p></article>
-          <article class="bd-card"><h3 class="bd-h3">Kein Standort</h3><p class="bd-muted">Kein GPS, keine Bewegungen. Die App fragt den Standort nicht ab.</p></article>
-          <article class="bd-card"><h3 class="bd-h3">Kein Blick zu Kollegen</h3><p class="bd-muted">Niemand im Team sieht die Stunden oder Abwesenheiten der anderen.</p></article>
-          <article class="bd-card"><h3 class="bd-h3">Kein Arbeitszeitnachweis</h3><p class="bd-muted">Werkbuch ersetzt nicht die Arbeitszeiterfassung nach dem Arbeitszeitgesetz.</p></article>
-        </div>
+        <span class="bd-caption"
+          >Werkbuch von
+          <a class="bd-link" href="https://boesger.com/"
+            >Bösger Digital</a
+          ></span
+        >
+        <span class="bd-caption"
+          ><a class="bd-link" href="app/">App installieren</a> ·
+          <a class="bd-link" href="https://boesger.com/imprint">Impressum</a> ·
+          <a class="bd-link" href="datenschutz.html">Datenschutz</a></span
+        >
       </div>
-    </section>
-
-    <section class="bd-section" id="daten" aria-labelledby="h-daten">
-      <div class="bd-container">
-        <div class="section-head">
-          <p class="bd-eyebrow">Daten</p>
-          <h2 class="bd-h2" id="h-daten">Wo die Daten deines Betriebs liegen</h2>
-        </div>
-        <ul class="checks faq">
-          <li>Auf einem eigenen Server in Deutschland. Die Daten jedes Betriebs sind von denen anderer getrennt.</li>
-          <li>Die Verbindung läuft über einen verschlüsselten Tunnel von Cloudflare (USA); Cloudflare entschlüsselt den Verkehr dabei technisch bedingt. Mitteilungen auf das Handy stellen Apple und Google zu.</li>
-          <li>Sicherungskopien werden jede Nacht erstellt. Kopien außerhalb des Servers liegen verschlüsselt in Apple iCloud.</li>
-          <li>Dein Betrieb bleibt für die Daten verantwortlich. Vor dem Start schließen wir einen Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.</li>
-          <li>Keine Werbung, kein Tracking, kein Profiling.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="bd-section section-alt" id="fragen" aria-labelledby="h-fragen">
-      <div class="bd-container">
-        <div class="section-head">
-          <p class="bd-eyebrow">Häufige Fragen</p>
-          <h2 class="bd-h2" id="h-fragen">Kurz beantwortet</h2>
-        </div>
-        <div class="faq">
-          <details><summary>Funktioniert es ohne Netz?</summary><p>Ja. Erfassen geht auch ohne Netz. Die App speichert auf dem Handy und sendet, sobald sie wieder offen ist und Verbindung hat. Lehnt der Server etwas ab, sieht der Mitarbeiter den Grund. Es geht nichts still verloren.</p></details>
-          <details><summary>Welche Geräte brauchen wir?</summary><p>Die App läuft auf iPhone, iPad und Android, auch auf privaten Handys. Das Büro arbeitet im Browser.</p></details>
-          <details><summary>Wie melden sich Mitarbeiter an?</summary><p>Mit einem sechsstelligen Code aus dem Büro. Der Code gilt 48 Stunden.</p></details>
-          <details><summary>Was sieht das Büro?</summary><p>Tag, Baustelle, Stunden, Notizen und Fotos, dazu Abwesenheiten und Krankmeldungen. Uhrzeiten von–bis nur, wenn der Mitarbeiter sie angibt. Keinen Standort.</p></details>
-          <details><summary>Wer trägt Urlaub ein?</summary><p>Das Büro. Mitarbeiter melden sich in der App krank, mit Attest, wenn eines da ist. Feiertage und Betriebsferien erscheinen nicht als fehlende Tage.</p></details>
-          <details><summary>Was kostet es?</summary><p>Den Preis für die Pilotplätze nennen wir auf Anfrage. Er richtet sich nach der Größe deines Betriebs.</p></details>
-          <details><summary>Passt es auch ohne Zimmerei?</summary><p>Werkbuch ist mit einer Zimmerei entstanden. Es passt zu Betrieben, die auf Baustellen arbeiten und Stunden an Kunden berechnen, etwa mit drei bis zwanzig Leuten.</p></details>
-        </div>
-      </div>
-    </section>
-
-    <section class="bd-section store-section" id="laden" aria-labelledby="h-laden"><div class="bd-container"><div class="section-head"><p class="bd-eyebrow">App laden</p><h2 class="bd-h2" id="h-laden">Werkbuch aufs Handy</h2><p class="bd-lead">Android: direkt bei Google Play. iPhone und iPad: bald im App Store.</p></div><div class="store-grid"><a class="store-card play-card" href="https://play.google.com/store/apps/details?id=com.boesger.zeitenReporting" target="_blank" rel="noopener"><img class="qr" src="assets/qr/google-play.svg" alt="QR-Code zum Werkbuch-Eintrag bei Google Play"><span class="store-copy"><strong>Google Play</strong><small>Werkbuch: Stunden im Handwerk</small><b>Bei Google Play laden <span aria-hidden="true">↗</span></b></span></a><div class="store-card store-disabled" aria-disabled="true"><div class="qr qr-placeholder" aria-hidden="true">⌛</div><span class="store-copy"><strong>Apple App Store</strong><small>Für iPhone und iPad</small><b>Bald im App Store</b></span></div></div></div></section>
-    <section class="bd-section" id="pilot" aria-labelledby="h-pilot">
-      <div class="bd-container">
-        <div class="cta bd-card bd-card--glass">
-          <p class="bd-eyebrow">Pilotplätze ab Januar 2027</p>
-          <h2 class="bd-h2" id="h-pilot">Probier es mit deinem Team aus</h2>
-          <p class="bd-lead">Erst ein kurzes Gespräch: Wie erfasst ihr heute Stunden? Dann richte ich euren Zugang ein, und die ersten Wochen laufen neben dem Zettel. So geht nichts verloren.</p>
-          <a class="bd-btn bd-btn--primary bd-btn--stage bd-btn--lg" href="https://boesger.com/contact">Pilotplatz anfragen</a>
-          <p class="bd-small bd-muted">Die Anfrage geht über das Kontaktformular auf boesger.com. Du nutzt Werkbuch schon? <a class="bd-link" href="app/">Zur App-Installation</a></p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="bd-container">
-      <span class="bd-caption">Werkbuch von <a class="bd-link" href="https://boesger.com/">Bösger Digital</a></span>
-      <span class="bd-caption"><a class="bd-link" href="app/">App installieren</a> · <a class="bd-link" href="https://boesger.com/imprint">Impressum</a> · <a class="bd-link" href="datenschutz.html">Datenschutz</a></span>
-    </div>
-  </footer>
-</body>
+    </footer>
+  </body>
 </html>
