@@ -489,7 +489,8 @@ html.js .site-header:not(.is-scrolled) {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-bg-section);
-  overflow: hidden;
+  /* clip, not hidden: a scroll container here would swallow the view timelines */
+  overflow: clip;
 }
 
 .benefit__art {
@@ -671,7 +672,7 @@ html.js .site-header:not(.is-scrolled) {
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: var(--shadow-md);
-  overflow: hidden;
+  overflow: clip;
 }
 
 .step:nth-child(2) {
@@ -822,10 +823,18 @@ html.js .site-header:not(.is-scrolled) {
   overflow: hidden;
 }
 
-.window__view img {
+/* Picture and its numbers share one box, placed in fractions of the picture */
+.window__canvas {
+  position: relative;
+  display: block;
   width: var(--img-w);
-  max-width: none;
   margin: var(--img-y) 0 0 var(--img-x);
+  container-type: inline-size;
+}
+
+.window__canvas img {
+  width: 100%;
+  max-width: none;
 }
 
 /* Placed in fractions of the view width, so it holds when the view grows taller */
@@ -953,7 +962,7 @@ html.js .site-header:not(.is-scrolled) {
   }
 
   /* Out of flow, so the card decides the height and the picture is cropped to it */
-  .window__view img {
+  .window__canvas {
     position: absolute;
     top: 0;
     left: 0;
@@ -989,6 +998,129 @@ html.js .site-header:not(.is-scrolled) {
     background: var(--color-bg-section);
     opacity: calc(var(--cover, 0) * 0.55);
     pointer-events: none;
+  }
+}
+
+/* ---------- Numbers over the demo pictures ---------- */
+
+/* Each one repeats a value that is in the picture below it, as text,
+   so site.js can count it up. Sizes follow the picture (cqw). */
+.shot {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+}
+
+.num {
+  display: none;
+}
+
+@supports (font-size: 1cqw) {
+  .num {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font: 400 0.9cqw/1 var(--font-sans);
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* App, "Wie lange?": the hours above the slider */
+  .num--hours {
+    left: 30%;
+    top: 24.9%;
+    width: 40%;
+    height: 4.9%;
+    justify-content: center;
+    color: var(--color-text);
+    font-weight: 700;
+    font-size: 8.6cqw;
+    letter-spacing: -0.02em;
+  }
+
+  /* Übersicht: week total of the team, top right of the table card */
+  .num--week {
+    right: 14.82%;
+    top: 30%;
+    display: block;
+    width: 10%;
+    height: 2.4%;
+    line-height: 1.5cqw;
+    text-align: right;
+  }
+
+  /* Übersicht: week total under each name */
+  .num--person {
+    left: 18.6%;
+    width: 4.6%;
+    height: 2.2%;
+    padding-left: 0.4cqw;
+  }
+
+  .num--p1 {
+    top: 42.4%;
+  }
+
+  .num--p2 {
+    top: 49.05%;
+  }
+
+  .num--p3 {
+    top: 55.7%;
+  }
+
+  .num--p4 {
+    top: 62.4%;
+  }
+}
+
+/* Kunden-PDF: the week sums of the page, enlarged on their rows */
+.sum {
+  position: absolute;
+  right: 2.6%;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55em;
+  padding: 0.45em 0.8em;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  box-shadow: var(--shadow-md);
+  color: var(--color-on-accent);
+  font: 500 12px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  translate: 0 -50%;
+  transform-origin: 100% 50%;
+}
+
+.sum b {
+  min-width: 3.45em;
+  font-weight: 700;
+  text-align: right;
+}
+
+.sum--1 {
+  top: 42.85%;
+}
+
+.sum--2 {
+  top: 60.6%;
+}
+
+.sum--3 {
+  top: 78.4%;
+}
+
+.scene__sheet .sum {
+  font-size: max(10px, calc(2.5 * var(--u)));
+}
+
+@media (min-width: 900px) {
+  .sheet .sum {
+    font-size: 13px;
   }
 }
 
@@ -1397,6 +1529,61 @@ html.js .site-header:not(.is-scrolled) {
     scroll-behavior: smooth;
   }
 
+  /* Scroll zoom: a picture grows while its frame travels up the viewport.
+     Scroll-driven in CSS where view timelines exist; otherwise site.js
+     sets html.zoom-js and writes --z (0 to 1) on the frames in view. */
+  .device,
+  .window,
+  .sheet,
+  .benefit__art > * {
+    --zoom-from: 0.9;
+  }
+
+  .device--front,
+  .benefit__art > * {
+    --zoom-from: 0.84;
+  }
+
+  .window {
+    transform-origin: 50% 0;
+  }
+
+  .scene {
+    transform-origin: 50% 62%;
+  }
+
+  @supports (animation-timeline: view()) {
+    html:not(.zoom-js) .step__art,
+    html:not(.zoom-js) .benefit__art {
+      view-timeline: --frame block;
+    }
+
+    html:not(.zoom-js) :is(.device, .window, .sheet, .benefit__art > *) {
+      animation: zoom linear both;
+      animation-timeline: --frame;
+      animation-range: cover 0% cover 38%;
+    }
+
+    html:not(.zoom-js) .device--front {
+      animation-name: zoom-rise;
+    }
+
+    /* The hero is on screen from the start: it pushes in while it leaves */
+    html:not(.zoom-js) .scene {
+      animation: push linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 100vh;
+    }
+  }
+
+  html.zoom-js :is(.device, .window, .sheet, .benefit__art > *) {
+    scale: calc(var(--zoom-from) + (1 - var(--zoom-from)) * var(--z, 1));
+  }
+
+  html.zoom-js .scene {
+    scale: calc(1 + var(--sp, 0) * 0.07);
+  }
+
   .is-offscreen,
   .is-offscreen * {
     animation-play-state: paused !important;
@@ -1476,7 +1663,9 @@ html.js .site-header:not(.is-scrolled) {
     animation: orbit 90s linear infinite;
   }
 
-  /* Hero story loop, 14 s: tap, hours travel, rows print, PDF is ready */
+  /* Hero story loop, 14 s: hours count up, tap, hours travel, rows print
+     and the week sum counts, PDF is ready. site.js reads the loop time
+     for the two numbers (data-count-loop). */
   html.js-motion .scene__tap {
     animation: scene-tap 14s linear infinite;
   }
@@ -1511,6 +1700,10 @@ html.js .site-header:not(.is-scrolled) {
 
   html.js-motion .scene__chip--pdf {
     animation: scene-ready 14s var(--ease-out) infinite;
+  }
+
+  html.js-motion .scene__sheet .sum {
+    animation: scene-sum 14s var(--ease-out) infinite;
   }
 
   /* Benefit vignettes, 8 s loops */
@@ -1584,6 +1777,18 @@ html.js .site-header:not(.is-scrolled) {
     animation: stamp 8s var(--ease-out) infinite both;
   }
 
+  @supports (animation-timeline: view()) {
+    html.js-motion:not(.zoom-js) .mini-badge {
+      animation:
+        stamp 8s var(--ease-out) infinite both,
+        zoom linear both;
+      animation-timeline: auto, --frame;
+      animation-range:
+        normal,
+        cover 0% cover 38%;
+    }
+  }
+
   html.js-motion .window__mark {
     animation: mark 3.2s ease-in-out infinite;
   }
@@ -1617,15 +1822,15 @@ html.js .site-header:not(.is-scrolled) {
 
 @keyframes scene-tap {
   0%,
-  2% {
+  10% {
     opacity: 0;
     transform: scale(0.45);
   }
-  4% {
+  12% {
     opacity: 0.95;
     transform: scale(0.6);
   }
-  10%,
+  18%,
   100% {
     opacity: 0;
     transform: scale(1.5);
@@ -1634,20 +1839,20 @@ html.js .site-header:not(.is-scrolled) {
 
 @keyframes scene-packet {
   0%,
-  6% {
+  14% {
     opacity: 0;
     transform: translate(0, 0) scale(0.7);
   }
-  8.5% {
+  16.5% {
     opacity: 1;
     transform: translate(0, 0) scale(1);
     animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
   }
-  17% {
+  25% {
     opacity: 1;
     transform: translate(calc(62 * var(--u)), calc(-6 * var(--u))) scale(1);
   }
-  19.5%,
+  27.5%,
   100% {
     opacity: 0;
     transform: translate(calc(67 * var(--u)), calc(-7 * var(--u))) scale(0.7);
@@ -1659,12 +1864,12 @@ html.js .site-header:not(.is-scrolled) {
     opacity: 1;
     transform: translateY(0);
   }
-  18% {
+  26% {
     opacity: 1;
     transform: translateY(0);
     animation-timing-function: steps(22, end);
   }
-  54% {
+  62% {
     opacity: 1;
     transform: translateY(100%);
     animation-timing-function: step-end;
@@ -1682,10 +1887,10 @@ html.js .site-header:not(.is-scrolled) {
 
 @keyframes scene-offline {
   0%,
-  17% {
+  25% {
     opacity: 1;
   }
-  19%,
+  27%,
   93% {
     opacity: 0;
   }
@@ -1697,10 +1902,10 @@ html.js .site-header:not(.is-scrolled) {
 
 @keyframes scene-sent {
   0%,
-  17% {
+  25% {
     opacity: 0;
   }
-  19%,
+  27%,
   93% {
     opacity: 1;
   }
@@ -1712,11 +1917,11 @@ html.js .site-header:not(.is-scrolled) {
 
 @keyframes scene-ready {
   0%,
-  52% {
+  60% {
     opacity: 0;
     transform: translateY(8px);
   }
-  57%,
+  65%,
   91% {
     opacity: 1;
     transform: none;
@@ -1725,6 +1930,51 @@ html.js .site-header:not(.is-scrolled) {
   100% {
     opacity: 0;
     transform: translateY(8px);
+  }
+}
+
+/* The week row is printed a quarter into the print phase */
+@keyframes scene-sum {
+  0%,
+  35% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  37.5%,
+  91% {
+    opacity: 1;
+    transform: none;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+@keyframes zoom {
+  from {
+    scale: var(--zoom-from);
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes zoom-rise {
+  from {
+    scale: var(--zoom-from);
+    translate: 0 48px;
+  }
+  to {
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes push {
+  to {
+    scale: 1.07;
   }
 }
 

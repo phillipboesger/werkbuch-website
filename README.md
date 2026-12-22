@@ -4,7 +4,7 @@ Statische Produktseite für Werkbuch, veröffentlicht über GitHub Pages aus `ma
 
 - `index.html` Produktseite, `app/` Installation für Mitarbeiter, `datenschutz.html`
 - Impressum und Kontaktformular liegen auf boesger.com
-- `site.css` Seitenlayout und Motion, `assets/site.js` ergänzt Scroll-Reveals, die Hero-Szene und die gestapelten Schritte und pausiert Offscreen-Animationen. Ohne JavaScript und bei reduzierter Bewegung steht das fertige Bild
+- `site.css` Seitenlayout und Motion, `assets/site.js` ergänzt Scroll-Reveals, die Hero-Szene, die gestapelten Schritte, den Scroll-Zoom der Bilder (Ersatz für Browser ohne `animation-timeline`) und hochzählende Zahlen und pausiert Offscreen-Animationen. Ohne JavaScript und bei reduzierter Bewegung steht das fertige Bild
 - `brand/` ist die vendorte Kopie des Bösger-Digital-Designsystems. Nicht von Hand bearbeiten, siehe `brand/VENDORED.md`.
 - `assets/screens/` enthält Bildschirmfotos mit erfundenen Demodaten
 - `assets/qr/google-play.svg` ist der statische QR-Code zum Google-Play-Eintrag
