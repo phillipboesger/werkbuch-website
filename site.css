@@ -237,6 +237,10 @@ img {
 .section-alt .bd-muted {
   color: #466171;
 }
+.section-alt .shot figcaption strong,
+.section-alt .phone figcaption strong {
+  color: #102d3c;
+}
 .bd-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -933,9 +937,6 @@ img {
   .hero-phone {
     width: 122px;
   }
-  .nav-pilot {
-    display: none;
-  }
 }
 
 @media (max-width: 620px) {
@@ -1092,4 +1093,14 @@ img {
 
 .mobile-actions a:first-child {
   color: #01bffb;
+}
+
+/* Nur für Screenreader sichtbar */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
