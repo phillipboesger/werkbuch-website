@@ -748,10 +748,8 @@ img {
   }
 }
 
-@media (max-width: 620px) {
-  .bd-container {
-    width: calc(100% - 36px);
-  }
+/* Unter Tabletbreite passt die Leiste nicht mehr in eine Zeile */
+@media (max-width: 820px) {
   .bd-nav {
     display: none;
   }
@@ -774,6 +772,12 @@ img {
   }
   .mobile-actions a:first-child {
     color: var(--color-accent);
+  }
+}
+
+@media (max-width: 620px) {
+  .bd-container {
+    width: calc(100% - 36px);
   }
   .hero {
     padding-top: var(--space-7);
