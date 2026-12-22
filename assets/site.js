@@ -33,7 +33,7 @@
       entry.target.classList.toggle("is-offscreen", !entry.isIntersecting);
     });
   });
-  document.querySelectorAll("[data-float]").forEach(function (el) {
+  document.querySelectorAll("[data-float], .flow").forEach(function (el) {
     pause.observe(el);
   });
 
