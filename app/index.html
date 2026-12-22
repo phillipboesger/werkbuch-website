@@ -20,15 +20,26 @@
     <link rel="stylesheet" href="../brand/components.css" />
     <link rel="stylesheet" href="../site.css" />
   </head>
-  <body class="bd bd-stage">
+  <body class="bd">
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M7 7h10v10" />
+        <path d="M7 17 17 7" />
+      </symbol>
+      <symbol id="i-time" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 6v6l4 2" />
+      </symbol>
+    </svg>
+
     <header class="site-header">
-      <div class="bd-container">
+      <div class="bd-container site-header__inner">
         <a class="brand" href="/"
           ><img
             src="../assets/werkbuch-icon.svg"
             alt=""
-            width="32"
-            height="32"
+            width="34"
+            height="34"
           />Werkbuch</a
         >
         <a class="bd-btn bd-btn--secondary bd-btn--sm" href="/"
@@ -37,7 +48,7 @@
       </div>
     </header>
 
-    <main class="bd-section">
+    <main class="page">
       <div class="bd-container prose">
         <p class="bd-eyebrow">Für Mitarbeiter</p>
         <h1 class="bd-h1">Werkbuch installieren</h1>
@@ -59,15 +70,23 @@
               ><img
                 class="qr"
                 src="../assets/qr/google-play.svg"
+                width="132"
+                height="132"
                 alt="QR-Code zum Werkbuch-Eintrag bei Google Play"
               /><span class="store-copy"
                 ><strong>Google Play</strong
                 ><small>Werkbuch: Stunden im Handwerk</small
-                ><b>Bei Google Play laden ↗</b></span
+                ><b
+                  >Bei Google Play laden
+                  <svg class="ico" aria-hidden="true">
+                    <use href="#i-external" /></svg></b
+              ></span
               ></a
             >
             <div class="store-card store-disabled" aria-disabled="true">
-              <div class="qr qr-placeholder" aria-hidden="true">⌛</div>
+              <span class="qr qr-placeholder" aria-hidden="true"
+                ><svg class="ico"><use href="#i-time" /></svg
+              ></span>
               <span class="store-copy"
                 ><strong>Apple App Store</strong
                 ><small>Für iPhone und iPad</small
@@ -127,7 +146,7 @@
           />
           <span>Werkbuch von Bösger Digital</span>
         </a>
-        <span class="bd-caption"
+        <span class="bd-caption footer-links"
           ><a class="bd-link" href="../app/">App installieren</a> ·
           <a class="bd-link" href="https://boesger.com/imprint">Impressum</a> ·
           <a class="bd-link" href="../datenschutz.html">Datenschutz</a></span
