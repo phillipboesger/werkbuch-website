@@ -2,15 +2,15 @@
 <html lang="de" data-theme="night">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Werkbuch Zeiten: Stunden für die Kundenabrechnung im Handwerk</title>
+  <title>Werkbuch: Stunden für die Kundenabrechnung im Handwerk</title>
   <meta name="description" content="Dein Team erfasst auf dem Handy, wie lange es auf welcher Baustelle war, auch ohne Netz. Im Büro wird daraus der Nachweis für den Kunden.">
   <link rel="canonical" href="https://werkbuch.boesger.com/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
-  <meta property="og:title" content="Werkbuch Zeiten">
+  <meta property="og:title" content="Werkbuch">
   <meta property="og:description" content="Stunden je Baustelle auf dem Handy erfassen, auch ohne Netz. Für die Kundenabrechnung im Handwerk.">
   <meta property="og:url" content="https://werkbuch.boesger.com/">
   <meta property="og:image" content="https://werkbuch.boesger.com/assets/screens/uebersicht.webp">
@@ -19,18 +19,20 @@
   <link rel="stylesheet" href="brand/tokens.css">
   <link rel="stylesheet" href="brand/components.css">
   <link rel="stylesheet" href="site.css">
+  <script src="assets/site.js" defer></script>
 </head>
 <body class="bd bd-stage">
   <a class="bd-btn bd-btn--secondary skip" href="#inhalt">Zum Inhalt springen</a>
 
   <header class="site-header">
     <div class="bd-container">
-      <a class="brand" href="/"><img src="assets/werkbuch-icon.svg" alt="" width="32" height="32">Werkbuch Zeiten</a>
+      <a class="brand" href="/"><img src="assets/werkbuch-icon.svg" alt="" width="32" height="32">Werkbuch</a>
       <nav class="bd-nav" aria-label="Hauptnavigation">
         <a class="bd-nav__pill" href="#baustelle">Auf der Baustelle</a>
         <a class="bd-nav__pill" href="#buero">Im Büro</a>
         <a class="bd-nav__pill" href="#daten">Daten</a>
         <a class="bd-nav__pill" href="#fragen">Fragen</a>
+        <a class="bd-nav__pill" href="#laden">App laden</a>
       </nav>
       <a class="bd-btn bd-btn--primary bd-btn--sm" href="#pilot">Pilotplatz</a>
     </div>
@@ -41,7 +43,7 @@
       <div class="bd-container hero-grid">
         <div class="hero-copy">
           <p class="bd-eyebrow">Für Handwerksbetriebe mit Baustellen</p>
-          <h1 class="bd-display">Stunden je Baustelle, <span>fertig zum Abrechnen.</span></h1>
+          <h1 class="bd-display">Stunden je Baustelle.<br><span>Einfach erledigt.</span></h1>
           <p class="bd-lead">Dein Team trägt auf dem Handy ein, wie lange es auf welcher Baustelle gearbeitet hat. Im Büro wird daraus ein Nachweis für den Kunden ohne Namen und eine Excel-Datei für dich mit Namen.</p>
           <div class="bd-actions">
             <a class="bd-btn bd-btn--primary bd-btn--stage bd-btn--lg" href="#pilot">Pilotplatz anfragen</a>
@@ -49,13 +51,14 @@
           </div>
           <p class="bd-small bd-muted">Pilotplätze ab Januar 2027, Preis auf Anfrage. Entwickelt mit einem Zimmereibetrieb im Allgäu.</p>
         </div>
-        <figure class="shot">
+        <figure class="shot hero-shot" data-float>
           <img src="assets/screens/uebersicht.webp" width="1600" height="1000" alt="Übersicht in der Verwaltung mit offenen Fällen und den Wochenstunden je Mitarbeiter">
           <figcaption class="bd-caption bd-muted">Die Übersicht im Büro. Alle Namen und Baustellen auf dieser Seite sind erfunden.</figcaption>
         </figure>
       </div>
     </section>
 
+    <section class="flow-section" aria-label="Von der Baustelle zur Abrechnung"><div class="bd-container flow" data-reveal><span>Baustelle</span><i aria-hidden="true">→</i><span>Sync</span><i aria-hidden="true">→</i><span>Büro</span><i aria-hidden="true">→</i><span>Kunden-PDF</span></div></section>
     <section class="bd-section section-alt" aria-labelledby="h-problem">
       <div class="bd-container">
         <div class="section-head">
@@ -210,6 +213,7 @@
       </div>
     </section>
 
+    <section class="bd-section store-section" id="laden" aria-labelledby="h-laden"><div class="bd-container"><div class="section-head"><p class="bd-eyebrow">App laden</p><h2 class="bd-h2" id="h-laden">Werkbuch aufs Handy</h2><p class="bd-lead">Android: direkt bei Google Play. iPhone und iPad: bald im App Store.</p></div><div class="store-grid"><a class="store-card play-card" href="https://play.google.com/store/apps/details?id=com.boesger.zeitenReporting" target="_blank" rel="noopener"><img class="qr" src="assets/qr/google-play.svg" alt="QR-Code zum Werkbuch-Eintrag bei Google Play"><span class="store-copy"><strong>Google Play</strong><small>Werkbuch: Stunden im Handwerk</small><b>Bei Google Play laden <span aria-hidden="true">↗</span></b></span></a><div class="store-card store-disabled" aria-disabled="true"><div class="qr qr-placeholder" aria-hidden="true">⌛</div><span class="store-copy"><strong>Apple App Store</strong><small>Für iPhone und iPad</small><b>Bald im App Store</b></span></div></div></div></section>
     <section class="bd-section" id="pilot" aria-labelledby="h-pilot">
       <div class="bd-container">
         <div class="cta bd-card bd-card--glass">
@@ -225,7 +229,7 @@
 
   <footer class="site-footer">
     <div class="bd-container">
-      <span class="bd-caption">Werkbuch Zeiten von <a class="bd-link" href="https://boesger.com/">Bösger Digital</a></span>
+      <span class="bd-caption">Werkbuch von <a class="bd-link" href="https://boesger.com/">Bösger Digital</a></span>
       <span class="bd-caption"><a class="bd-link" href="app/">App installieren</a> · <a class="bd-link" href="https://boesger.com/imprint">Impressum</a> · <a class="bd-link" href="datenschutz.html">Datenschutz</a></span>
     </div>
   </footer>

@@ -2,7 +2,7 @@
 <html lang="de" data-theme="night">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Werkbuch App installieren</title>
@@ -17,7 +17,7 @@
 <body class="bd bd-stage">
   <header class="site-header">
     <div class="bd-container">
-      <a class="brand" href="/"><img src="../assets/werkbuch-icon.svg" alt="" width="32" height="32">Werkbuch Zeiten</a>
+      <a class="brand" href="/"><img src="../assets/werkbuch-icon.svg" alt="" width="32" height="32">Werkbuch</a>
       <a class="bd-btn bd-btn--secondary bd-btn--sm" href="/">Zur Startseite</a>
     </div>
   </header>
@@ -27,12 +27,7 @@
       <p class="bd-eyebrow">Für Mitarbeiter</p>
       <h1 class="bd-h1">Werkbuch installieren</h1>
       <p class="bd-lead">Du brauchst zwei Dinge aus deinem Betrieb: die Einladung zur App und einen sechsstelligen Code.</p>
-      <div class="bd-banner">
-        <div class="bd-banner__text">
-          <p class="bd-banner__title">Die App ist noch nicht öffentlich in den Stores</p>
-          <p>Bis dahin bekommst du sie per Einladung. Die Store-Links stehen dann hier.</p>
-        </div>
-      </div>
+      <section class="store-section install-store" aria-labelledby="app-laden"><h2 class="bd-h3" id="app-laden">App laden</h2><div class="store-grid"><a class="store-card play-card" href="https://play.google.com/store/apps/details?id=com.boesger.zeitenReporting" target="_blank" rel="noopener"><img class="qr" src="../assets/qr/google-play.svg" alt="QR-Code zum Werkbuch-Eintrag bei Google Play"><span class="store-copy"><strong>Google Play</strong><small>Werkbuch: Stunden im Handwerk</small><b>Bei Google Play laden ↗</b></span></a><div class="store-card store-disabled" aria-disabled="true"><div class="qr qr-placeholder" aria-hidden="true">⌛</div><span class="store-copy"><strong>Apple App Store</strong><small>Für iPhone und iPad</small><b>Bald im App Store</b></span></div></div><p>iPhone und iPad: Bis die App im App Store ist, bekommst du eine TestFlight-Einladung vom Büro.</p></section>
       <h2 class="bd-h3">iPhone und iPad</h2>
       <ol>
         <li>Du bekommst eine E-Mail von Apple.</li>
@@ -40,11 +35,7 @@
         <li>Tippe in der E-Mail auf die Einladung und installiere Werkbuch.</li>
       </ol>
       <h2 class="bd-h3">Android</h2>
-      <ol>
-        <li>Du bekommst eine E-Mail oder einen Link mit der Einladung.</li>
-        <li>Öffne den Link mit dem Google-Konto, das dein Betrieb für dich eingetragen hat, und nimm die Einladung an.</li>
-        <li>Installiere Werkbuch aus dem Play Store.</li>
-      </ol>
+      <p>Installiere Werkbuch direkt über die Google-Play-Karte oben.</p>
       <h2 class="bd-h3">Anmelden</h2>
       <ol>
         <li>Werkbuch öffnen und den Code aus dem Büro eingeben. Er gilt 48 Stunden.</li>
@@ -57,7 +48,7 @@
 
   <footer class="site-footer">
     <div class="bd-container">
-      <span class="bd-caption">Werkbuch Zeiten von <a class="bd-link" href="https://boesger.com/">Bösger Digital</a></span>
+      <span class="bd-caption">Werkbuch von <a class="bd-link" href="https://boesger.com/">Bösger Digital</a></span>
       <span class="bd-caption"><a class="bd-link" href="../app/">App installieren</a> · <a class="bd-link" href="https://boesger.com/imprint">Impressum</a> · <a class="bd-link" href="../datenschutz.html">Datenschutz</a></span>
     </div>
   </footer>
