@@ -7,9 +7,9 @@ Statische Produktseite für Werkbuch, veröffentlicht über GitHub Pages aus `ma
 - `site.css` Seitenlayout und Motion, `assets/site.js` ergänzt Scroll-Reveals, die Hero-Szene, die gestapelten Schritte, den Scroll-Zoom der Bilder (Ersatz für Browser ohne `animation-timeline`) und hochzählende Zahlen und pausiert Offscreen-Animationen. Ohne JavaScript und bei reduzierter Bewegung steht das fertige Bild
 - `brand/` ist die vendorte Kopie des Bösger-Digital-Designsystems. Nicht von Hand bearbeiten, siehe `brand/VENDORED.md`.
 - `assets/screens/` enthält Bildschirmfotos mit erfundenen Demodaten
-- `assets/qr/google-play.svg` ist der statische QR-Code zum Google-Play-Eintrag
+- `assets/qr/google-play.svg` und `assets/qr/app-store.svg` sind die statischen QR-Codes zu den Store-Einträgen (erzeugt mit dem npm-Paket `qrcode`, Rand 1)
 
-Wenn die App im Apple App Store verfügbar ist, den nicht verlinkten „Bald im App Store“-Block in `index.html` und `app/index.html` durch einen Link zur Store-Seite ersetzen. Die Google-Play-URL steht jeweils am Play-Card-Link. Apple-Badge- und QR-Assets sind aktuell nicht vorhanden.
+Die Store-URLs stehen in `index.html` und `app/index.html` jeweils am Link der Store-Karte. Die App ist im App Store nicht gelistet (Unlisted): nur über den Link oder QR-Code auffindbar, nicht über die Suche.
 
 Kein Tracking und keine externen Fonts oder Laufzeitdienste. JavaScript ist optional; Seiteninhalte bleiben ohne JavaScript sichtbar.
 
