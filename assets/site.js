@@ -16,6 +16,25 @@
     );
 
   root.classList.add("js");
+
+  // Store passend zum Handy hervorheben (iPadOS meldet sich als Mac mit Touch).
+  // Läuft auch ohne Bewegung (reduced motion), darum nicht in init().
+  function markStore() {
+    var storeGrid = document.querySelector("[data-store-grid]");
+    if (!storeGrid) return;
+    var ua = navigator.userAgent;
+    var platform = /android/i.test(ua)
+      ? "android"
+      : /iPhone|iPad|iPod/.test(ua) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+        ? "ios"
+        : null;
+    if (platform) {
+      storeGrid.setAttribute("data-platform", platform);
+      var match = storeGrid.querySelector('[data-store="' + platform + '"]');
+      if (match) match.classList.add("is-match");
+    }
+  }
   if (motion) root.classList.add("js-motion");
   if (zoomJs) root.classList.add("zoom-js");
 
@@ -294,8 +313,10 @@
   }
 
   if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", markStore);
     document.addEventListener("DOMContentLoaded", init);
   } else {
+    markStore();
     init();
   }
 })();
