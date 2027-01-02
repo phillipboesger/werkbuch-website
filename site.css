@@ -258,6 +258,10 @@ html.js .site-header:not(.is-scrolled) {
   translate: 0 -1px;
 }
 
+.hero__note--app::before {
+  background: var(--color-accent);
+}
+
 .hero__art {
   display: grid;
   justify-items: center;
@@ -1318,6 +1322,39 @@ html.js .site-header:not(.is-scrolled) {
   margin-top: var(--space-2);
   color: var(--color-link);
   font: 600 15px/1.2 var(--font-sans);
+}
+
+.load__copy .load__hint {
+  color: var(--color-text-muted);
+  font: var(--type-small);
+}
+
+/* Handy erkannt (assets/site.js): der passende Store steht vorn und groß,
+   der andere nur als schmale Hinweiszeile ohne QR-Code. Am PC bleiben beide gleich. */
+.store-grid[data-platform] {
+  grid-template-columns: 1fr;
+}
+
+.store-grid[data-platform] .store-card.is-match {
+  order: -1;
+  border-color: var(--color-accent);
+}
+
+.store-grid[data-platform] .store-card:not(.is-match) {
+  padding-block: var(--space-3);
+}
+
+.store-grid[data-platform] .store-card:not(.is-match) .qr,
+.store-grid[data-platform] .store-card:not(.is-match) small {
+  display: none;
+}
+
+.store-grid[data-platform] .store-card:not(.is-match) strong {
+  font-size: 15px;
+}
+
+.store-grid[data-platform] .store-card:not(.is-match) b {
+  margin-top: 0;
 }
 
 @media (min-width: 900px) {
